@@ -1,0 +1,11 @@
+node_modules/
+dist/
+test-results/
+e2e-out/
+.env
+.env.*
+# Visitors' data never goes into git: exports and backups from the staff screen
+*.csv
+bhm-leads-backup-*
+backups/
+exports/
