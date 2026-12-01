@@ -15,14 +15,14 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = 
   return el;
 }
 
-/* The BHM Intelligence logo for a dark background: the first arrow and the words white, the second
-   arrow green, as in the approved brand guidelines (shapes copied from the avatar app, not redrawn). */
+/* The BHM Intelligence logo for a dark background, from the brand file (see brand-paths.ts):
+   the first arrow and the words white, the second arrow green. */
 export function logo(): SVGSVGElement {
   const box = document.createElement('div');
   box.innerHTML =
-    `<svg class="logo" viewBox="210 452 905 135" role="img" aria-label="BHM Intelligence, a BHM Capital company">` +
+    `<svg class="logo" viewBox="${BRAND.viewBox}" role="img" aria-label="BHM Intelligence">` +
     `<path class="l-1" d="${BRAND.arrow1}"/><path class="l-2" d="${BRAND.arrow2}"/>` +
-    `<path class="l-w" d="${BRAND.word}"/><path class="l-l" d="${BRAND.line}"/></svg>`;
+    `<path class="l-w" d="${BRAND.word}"/></svg>`;
   return box.firstElementChild as SVGSVGElement;
 }
 

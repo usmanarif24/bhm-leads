@@ -84,9 +84,10 @@ try {
   assert.equal(await page.textContent('h1'), 'شكراً لك، زائر');
   await page.screenshot({ path: `${OUT}/5-thanks-ar.png` });
   await page.click('[data-act=vip-yes]');
-  // The Calendly page is not set yet, so the wish is noted for staff to follow up.
-  await page.waitForSelector('.stage-offline');
-  await page.screenshot({ path: `${OUT}/6-vip-offline-ar.png` });
+  // Online: Calendly's booking page opens inside the page and answers it. Nothing is booked.
+  await page.waitForSelector('.stage-booking');
+  await page.waitForSelector('.frame.ready', { timeout: 20_000 });
+  await page.screenshot({ path: `${OUT}/6-vip-booking.png` });
   await page.click('[data-act=finish]');
   await page.waitForSelector('.stage-form');
   assert.equal(await page.getAttribute('html', 'dir'), 'ltr', 'the next visitor starts in English');
@@ -122,6 +123,7 @@ try {
   assert.match(csv, /"'=Formula Visitor"/);
   assert.match(csv, /Wants a meeting, calendar offline: follow up/);
   assert.match(csv, /"Declined"/);
+  assert.match(csv, /Opened calendar, not booked: follow up/);
   await page.waitForFunction(() => /Last saved off the tablet/.test(document.querySelector('.saved')?.textContent ?? ''));
 
   // An encrypted backup, then lock: the PIN is needed again.
