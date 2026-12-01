@@ -24,7 +24,7 @@ Everything is in [`src/config.ts`](src/config.ts):
 
 | Setting | What |
 |---|---|
-| `calendlyUrl` | The VIP booking page, `https://calendly.com/<account>/<event>`. **Not set yet.** Until it is, "Book a VIP meeting" records the wish ("VIP to follow up") and tells the visitor the team will contact them. |
+| `calendlyUrl` | The VIP booking page: `https://calendly.com/bhm-intelligence/vip-meeting-at-gitex-global-2026`. When the tablet is offline, "Book a VIP meeting" records the wish ("VIP to follow up") and tells the visitor the team will contact them. |
 | `calendlyAnswers` | Which Calendly question gets the organisation (`a1`) and which gets the role (`a2`), in the order of the questions on the event. |
 | `idle` | Time without a touch before the page clears: form 60 s, booking 3 min, with a 10 s "Are you still there?" countdown first. |
 | `consentVersion` | Raise it whenever the consent wording in [`src/words.ts`](src/words.ts) changes. |
@@ -33,12 +33,13 @@ All visitor text, in English and Arabic, is in [`src/words.ts`](src/words.ts). *
 
 ## Calendly: the VIP event
 
-Set this up in the Calendly account the page points to (for now, Usman's own account; BHM's `consultation@` account is for the avatar):
+It is set up, in the BHM Intelligence Calendly account (Standard plan). That account also has the avatar's event, "Meeting with BHM Intelligence", which this event does not touch. The account's branding (logo, profile picture, no Calendly branding) applies to both.
 
-- **Duration:** 30 min. **Location:** "BHM Intelligence stand, GITEX Dubai" (in person).
+- **Name:** VIP Meeting at GITEX GLOBAL 2026.
+- **Duration:** 30 min. **Location:** in person, "BHM Intelligence stand, GITEX GLOBAL 2026, Dubai Exhibition Centre, Expo City Dubai".
 - **Date range:** 8 Dec to 11 Dec 2026 only.
-- **Hours:** 09:00 to 18:00 each day, **time zone Asia/Dubai**. The last meeting starts at 17:30.
-- **Minimum scheduling notice:** set it to 0 or 15 min. Calendly's default is 4 hours, which hides the same afternoon from walk-ins.
+- **Hours:** 10:00 to 17:00 each day, the GITEX expo's opening hours, **time zone Dubai**. The last meeting starts at 16:30. These hours belong to this event only (a custom schedule).
+- **Minimum scheduling notice:** 15 min, so walk-ins can book the same day.
 - **Invitee questions:** Calendly's own **Name** (one field, not first and last) and **Email**, then:
   - question 1 = **Organisation** (`a1`)
   - question 2 = **Role** (`a2`)
