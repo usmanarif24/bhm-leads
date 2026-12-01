@@ -42,6 +42,7 @@ describe('the VIP booking', () => {
     expect(q.get('utm_content')).toBe('abc-123');
     expect(q.get('embed_domain')).toBe('one.github.io');
     expect(q.get('month')).toBe('2026-12');
+    expect(q.get('primary_color')).toBe('18459d');
   });
 
   it('only believes messages from Calendly', () => {

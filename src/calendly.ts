@@ -14,6 +14,7 @@ export function bookingUrl(lead: Pick<Lead, 'id' | 'name' | 'email' | 'organisat
   q.set('embed_domain', host);
   q.set('embed_type', 'Inline');
   q.set('hide_gdpr_banner', '1');
+  q.set('primary_color', '18459d'); // BHM Intelligence blue for Calendly's buttons and chosen day (paid plans)
   q.set('month', CONFIG.calendlyMonth);
   q.set('name', lead.name);
   q.set('email', lead.email);
