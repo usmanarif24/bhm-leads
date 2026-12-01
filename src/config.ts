@@ -3,7 +3,7 @@
 export const CONFIG = {
   /* The VIP meeting page on Calendly: https://calendly.com/<account>/<event>, no query.
      Until it is set, the "Book a VIP meeting" step records the wish and staff follow up. */
-  calendlyUrl: 'https://calendly.com/REPLACE-ME/vip-meeting',
+  calendlyUrl: 'https://calendly.com/bhm-intelligence/10min',
 
   /* Calendly fills its own custom questions from a1, a2… in the order they appear on the
      event's booking form. Name and email are Calendly's own fields and always filled. */
